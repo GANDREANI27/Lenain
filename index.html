@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jacques Lenain — Architecte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Marcellus&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+–stone: #1a1816;
+–warm: #2c2820;
+–sand: #b8a98a;
+–cream: #f0ebe2;
+–gold: #c9a96e;
+–mist: rgba(240,235,226,0.06);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+background: var(–stone);
+color: var(–cream);
+font-family: ‘Jost’, sans-serif;
+font-weight: 300;
+overflow-x: hidden;
+cursor: none;
+}
+
+/* Custom cursor */
+.cursor {
+position: fixed;
+width: 8px; height: 8px;
+background: var(–gold);
+border-radius: 50%;
+pointer-events: none;
+z-index: 9999;
+transition: transform 0.15s ease;
+transform: translate(-50%, -50%);
+}
+.cursor-ring {
+position: fixed;
+width: 36px; height: 36px;
+border: 1px solid rgba(201,169,110,0.4);
+border-radius: 50%;
+pointer-events: none;
+z-index: 9998;
+transition: transform 0.4s ease, width 0.3s, height 0.3s;
+transform: translate(-50%, -50%);
+}
+
+/* NAV */
+nav {
+position: fixed;
+top: 0; left: 0; right: 0;
+z-index: 100;
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 2rem 4rem;
+background: linear-gradient(to bottom, rgba(26,24,22,0.95), transparent);
+}
+
+.nav-logo {
+font-family: ‘Marcellus’, serif;
+font-size: 1.1rem;
+letter-spacing: 0.15em;
+color: var(–cream);
+text-decoration: none;
+opacity: 0;
+animation: fadeIn 1s 0.3s forwards;
+}
+
+.nav-links {
+display: flex;
+gap: 3rem;
+list-style: none;
+opacity: 0;
+animation: fadeIn 1s 0.6s forwards;
+}
+
+.nav-links a {
+font-family: ‘Jost’, sans-serif;
+font-weight: 200;
+font-size: 0.7rem;
+letter-spacing: 0.25em;
+text-transform: uppercase;
+color: rgba(240,235,226,0.6);
+text-decoration: none;
+transition: color 0.3s;
+}
+.nav-links a:hover { color: var(–gold); }
+
+/* HERO */
+.hero {
+position: relative;
+height: 100vh;
+display: flex;
+align-items: flex-end;
+overflow: hidden;
+}
+
+.hero-bg {
+position: absolute;
+inset: 0;
+background-image: url(‘https://blogger.googleusercontent.com/img/a/AVvXsEjmwgwCKmZrq9tZxN5V91lNtMbpYmwDyPKuSHAibRQQWM_pDyco4Cr0uMtEj6k_6VYVRzaQFQJwH3CexXem43cqmfeBlU5A2-l03hneaOvLjsWrKwa05blCE3fAqflbeV3TSBSgDPPZgCItxrTBhdqeB00k3p7NY7Sjxp_RG85_HP1FE50JWBEvpfB15n2O’);
+background-size: cover;
+background-position: center 30%;
+filter: brightness(0.35) saturate(0.8);
+transform: scale(1.05);
+animation: slowZoom 12s ease forwards;
+}
+
+@keyframes slowZoom {
+to { transform: scale(1); }
+}
+
+.hero-overlay {
+position: absolute;
+inset: 0;
+background: linear-gradient(
+to top,
+rgba(26,24,22,1) 0%,
+rgba(26,24,22,0.4) 40%,
+rgba(26,24,22,0.1) 70%,
+transparent 100%
+);
+}
+
+.hero-content {
+position: relative;
+z-index: 2;
+padding: 0 4rem 6rem;
+max-width: 900px;
+}
+
+.hero-eyebrow {
+font-family: ‘Jost’, sans-serif;
+font-weight: 200;
+font-size: 0.65rem;
+letter-spacing: 0.4em;
+text-transform: uppercase;
+color: var(–gold);
+margin-bottom: 1.5rem;
+opacity: 0;
+animation: slideUp 1s 0.8s forwards;
+}
+
+.hero-title {
+font-family: ‘Cormorant Garamond’, serif;
+font-weight: 300;
+font-size: clamp(3.5rem, 8vw, 7rem);
+line-height: 1.0;
+letter-spacing: -0.01em;
+margin-bottom: 0.2rem;
+opacity: 0;
+animation: slideUp 1s 1s forwards;
+}
+
+.hero-title em {
+font-style: italic;
+color: var(–sand);
+}
+
+.hero-subtitle {
+font-family: ‘Cormorant Garamond’, serif;
+font-weight: 300;
+font-size: clamp(1rem, 2vw, 1.4rem);
+color: rgba(240,235,226,0.5);
+letter-spacing: 0.08em;
+margin-bottom: 3rem;
+opacity: 0;
+animation: slideUp 1s 1.2s forwards;
+}
+
+.hero-divider {
+width: 60px;
+height: 1px;
+background: var(–gold);
+margin-bottom: 2rem;
+opacity: 0;
+animation: expandLine 1s 1.4s forwards;
+}
+
+@keyframes expandLine {
+from { width: 0; opacity: 0; }
+to { width: 60px; opacity: 1; }
+}
+
+.hero-desc {
+font-size: 0.85rem;
+font-weight: 300;
+letter-spacing: 0.05em;
+color: rgba(240,235,226,0.55);
+line-height: 1.8;
+max-width: 420px;
+margin-bottom: 3rem;
+opacity: 0;
+animation: slideUp 1s 1.5s forwards;
+}
+
+.hero-cta {
+display: inline-flex;
+align-items: center;
+gap: 1rem;
+font-family: ‘Jost’, sans-serif;
+font-weight: 300;
+font-size: 0.7rem;
+letter-spacing: 0.3em;
+text-transform: uppercase;
+color: var(–cream);
+text-decoration: none;
+border: 1px solid rgba(201,169,110,0.4);
+padding: 1rem 2.5rem;
+transition: all 0.4s ease;
+opacity: 0;
+animation: slideUp 1s 1.7s forwards;
+}
+
+.hero-cta:hover {
+background: var(–gold);
+border-color: var(–gold);
+color: var(–stone);
+}
+
+.hero-cta::after {
+content: ‘→’;
+transition: transform 0.3s;
+}
+
+.hero-cta:hover::after { transform: translateX(4px); }
+
+/* SCROLL INDICATOR */
+.scroll-hint {
+position: absolute;
+bottom: 3rem;
+right: 4rem;
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 0.8rem;
+opacity: 0;
+animation: fadeIn 1s 2.2s forwards;
+}
+
+.scroll-hint span {
+font-size: 0.6rem;
+letter-spacing: 0.3em;
+text-transform: uppercase;
+color: rgba(240,235,226,0.3);
+writing-mode: vertical-rl;
+}
+
+.scroll-line {
+width: 1px;
+height: 60px;
+background: linear-gradient(to bottom, var(–gold), transparent);
+animation: scrollPulse 2s ease-in-out infinite 2.5s;
+}
+
+@keyframes scrollPulse {
+0%, 100% { opacity: 0.4; transform: scaleY(1); }
+50% { opacity: 1; transform: scaleY(1.1); }
+}
+
+/* STATS BAR */
+.stats-bar {
+background: var(–warm);
+border-top: 1px solid rgba(201,169,110,0.15);
+border-bottom: 1px solid rgba(201,169,110,0.15);
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+padding: 3rem 4rem;
+}
+
+.stat {
+text-align: center;
+padding: 0 2rem;
+border-right: 1px solid rgba(240,235,226,0.08);
+}
+
+.stat:last-child { border-right: none; }
+
+.stat-number {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 3rem;
+font-weight: 300;
+color: var(–gold);
+line-height: 1;
+margin-bottom: 0.5rem;
+}
+
+.stat-label {
+font-size: 0.65rem;
+letter-spacing: 0.25em;
+text-transform: uppercase;
+color: rgba(240,235,226,0.4);
+}
+
+/* PROJECTS */
+.section {
+padding: 8rem 4rem;
+}
+
+.section-header {
+display: flex;
+align-items: baseline;
+gap: 2rem;
+margin-bottom: 5rem;
+}
+
+.section-num {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 0.9rem;
+color: var(–gold);
+opacity: 0.6;
+}
+
+.section-title {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: clamp(2rem, 4vw, 3.5rem);
+font-weight: 300;
+letter-spacing: 0.02em;
+}
+
+.section-title em { font-style: italic; color: var(–sand); }
+
+.projects-grid {
+display: grid;
+grid-template-columns: 1.6fr 1fr;
+grid-template-rows: auto auto;
+gap: 1.5rem;
+}
+
+.project-card {
+position: relative;
+overflow: hidden;
+cursor: none;
+}
+
+.project-card:first-child {
+grid-row: 1 / 3;
+}
+
+.project-img {
+width: 100%;
+height: 100%;
+min-height: 320px;
+object-fit: cover;
+display: block;
+transition: transform 0.8s ease, filter 0.8s ease;
+filter: brightness(0.6) saturate(0.7);
+}
+
+.project-card:hover .project-img {
+transform: scale(1.04);
+filter: brightness(0.45) saturate(0.6);
+}
+
+.project-info {
+position: absolute;
+bottom: 0; left: 0; right: 0;
+padding: 2rem;
+background: linear-gradient(to top, rgba(26,24,22,0.95), transparent);
+transform: translateY(10px);
+transition: transform 0.4s ease;
+}
+
+.project-card:hover .project-info { transform: translateY(0); }
+
+.project-type {
+font-size: 0.6rem;
+letter-spacing: 0.3em;
+text-transform: uppercase;
+color: var(–gold);
+margin-bottom: 0.5rem;
+}
+
+.project-name {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 1.4rem;
+font-weight: 300;
+}
+
+.project-loc {
+font-size: 0.7rem;
+color: rgba(240,235,226,0.4);
+margin-top: 0.3rem;
+letter-spacing: 0.1em;
+}
+
+/* ABOUT */
+.about {
+background: var(–warm);
+padding: 8rem 4rem;
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 8rem;
+align-items: center;
+}
+
+.about-visual {
+position: relative;
+}
+
+.about-img-main {
+width: 100%;
+aspect-ratio: 3/4;
+object-fit: cover;
+filter: brightness(0.7) saturate(0.7);
+}
+
+.about-accent {
+position: absolute;
+bottom: -2rem;
+right: -2rem;
+width: 45%;
+aspect-ratio: 1;
+object-fit: cover;
+filter: brightness(0.6) saturate(0.6);
+border: 4px solid var(–stone);
+}
+
+.about-gold-line {
+position: absolute;
+top: 2rem; left: -1rem;
+width: 2px;
+height: 80px;
+background: var(–gold);
+}
+
+.about-text { }
+
+.about-eyebrow {
+font-size: 0.65rem;
+letter-spacing: 0.4em;
+text-transform: uppercase;
+color: var(–gold);
+margin-bottom: 2rem;
+}
+
+.about-heading {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: clamp(2rem, 3.5vw, 3rem);
+font-weight: 300;
+line-height: 1.2;
+margin-bottom: 2rem;
+}
+
+.about-heading em { font-style: italic; color: var(–sand); }
+
+.about-body {
+font-size: 0.85rem;
+line-height: 2;
+color: rgba(240,235,226,0.55);
+margin-bottom: 2.5rem;
+}
+
+.about-details {
+display: flex;
+flex-direction: column;
+gap: 1rem;
+border-top: 1px solid rgba(240,235,226,0.1);
+padding-top: 2rem;
+}
+
+.about-detail-item {
+display: flex;
+gap: 2rem;
+font-size: 0.75rem;
+color: rgba(240,235,226,0.5);
+letter-spacing: 0.05em;
+}
+
+.about-detail-label {
+color: var(–gold);
+font-size: 0.6rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+min-width: 100px;
+}
+
+/* SERVICES */
+.services {
+padding: 8rem 4rem;
+}
+
+.services-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 0;
+border: 1px solid rgba(240,235,226,0.08);
+margin-top: 5rem;
+}
+
+.service-item {
+padding: 3rem;
+border-right: 1px solid rgba(240,235,226,0.08);
+transition: background 0.4s;
+}
+
+.service-item:last-child { border-right: none; }
+.service-item:hover { background: var(–mist); }
+
+.service-num {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 3rem;
+color: rgba(201,169,110,0.15);
+line-height: 1;
+margin-bottom: 1.5rem;
+}
+
+.service-name {
+font-family: ‘Marcellus’, serif;
+font-size: 1rem;
+letter-spacing: 0.05em;
+margin-bottom: 1rem;
+color: var(–cream);
+}
+
+.service-desc {
+font-size: 0.78rem;
+line-height: 1.8;
+color: rgba(240,235,226,0.4);
+}
+
+/* CONTACT */
+.contact {
+background: var(–warm);
+padding: 8rem 4rem;
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 8rem;
+align-items: start;
+}
+
+.contact-left { }
+
+.contact-heading {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: clamp(2.5rem, 5vw, 4.5rem);
+font-weight: 300;
+line-height: 1.1;
+margin-bottom: 2rem;
+}
+
+.contact-heading em { font-style: italic; color: var(–sand); }
+
+.contact-body {
+font-size: 0.82rem;
+line-height: 1.9;
+color: rgba(240,235,226,0.45);
+margin-bottom: 3rem;
+}
+
+.contact-info {
+display: flex;
+flex-direction: column;
+gap: 1.2rem;
+}
+
+.contact-row {
+display: flex;
+align-items: center;
+gap: 1.5rem;
+}
+
+.contact-icon {
+width: 36px;
+height: 36px;
+border: 1px solid rgba(201,169,110,0.3);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 0.8rem;
+color: var(–gold);
+flex-shrink: 0;
+}
+
+.contact-val {
+font-size: 0.82rem;
+color: rgba(240,235,226,0.6);
+letter-spacing: 0.05em;
+}
+
+.contact-right {
+display: flex;
+flex-direction: column;
+gap: 1.2rem;
+padding-top: 1rem;
+}
+
+.form-group {
+display: flex;
+flex-direction: column;
+gap: 0.5rem;
+}
+
+.form-label {
+font-size: 0.6rem;
+letter-spacing: 0.3em;
+text-transform: uppercase;
+color: rgba(240,235,226,0.35);
+}
+
+.form-input {
+background: transparent;
+border: none;
+border-bottom: 1px solid rgba(240,235,226,0.15);
+color: var(–cream);
+font-family: ‘Jost’, sans-serif;
+font-weight: 300;
+font-size: 0.9rem;
+padding: 0.8rem 0;
+outline: none;
+transition: border-color 0.3s;
+}
+
+.form-input:focus { border-color: var(–gold); }
+.form-input::placeholder { color: rgba(240,235,226,0.2); }
+
+textarea.form-input { resize: none; height: 80px; }
+
+.form-submit {
+margin-top: 1rem;
+background: transparent;
+border: 1px solid rgba(201,169,110,0.4);
+color: var(–cream);
+font-family: ‘Jost’, sans-serif;
+font-weight: 300;
+font-size: 0.7rem;
+letter-spacing: 0.3em;
+text-transform: uppercase;
+padding: 1.2rem 2.5rem;
+cursor: none;
+transition: all 0.4s;
+align-self: flex-start;
+}
+
+.form-submit:hover {
+background: var(–gold);
+border-color: var(–gold);
+color: var(–stone);
+}
+
+/* FOOTER */
+footer {
+padding: 3rem 4rem;
+display: flex;
+justify-content: space-between;
+align-items: center;
+border-top: 1px solid rgba(240,235,226,0.06);
+}
+
+.footer-logo {
+font-family: ‘Marcellus’, serif;
+font-size: 0.9rem;
+letter-spacing: 0.15em;
+color: rgba(240,235,226,0.4);
+}
+
+.footer-copy {
+font-size: 0.65rem;
+letter-spacing: 0.15em;
+color: rgba(240,235,226,0.2);
+}
+
+.footer-order {
+font-size: 0.65rem;
+letter-spacing: 0.1em;
+color: rgba(240,235,226,0.2);
+}
+
+/* MARQUEE */
+.marquee-wrap {
+overflow: hidden;
+padding: 2rem 0;
+border-top: 1px solid rgba(240,235,226,0.06);
+border-bottom: 1px solid rgba(240,235,226,0.06);
+}
+
+.marquee-track {
+display: flex;
+gap: 4rem;
+animation: marquee 20s linear infinite;
+white-space: nowrap;
+}
+
+.marquee-item {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 1.4rem;
+font-style: italic;
+color: rgba(240,235,226,0.08);
+letter-spacing: 0.05em;
+flex-shrink: 0;
+}
+
+.marquee-dot {
+color: var(–gold);
+font-style: normal;
+opacity: 0.3;
+}
+
+@keyframes marquee {
+from { transform: translateX(0); }
+to { transform: translateX(-50%); }
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+from { opacity: 0; }
+to { opacity: 1; }
+}
+
+@keyframes slideUp {
+from { opacity: 0; transform: translateY(30px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+opacity: 0;
+transform: translateY(40px);
+transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.reveal.visible {
+opacity: 1;
+transform: translateY(0);
+}
+</style>
+
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <a href="#" class="nav-logo">JACQUES LENAIN</a>
+  <ul class="nav-links">
+    <li><a href="#projets">Projets</a></li>
+    <li><a href="#agence">L'Agence</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Architecte & Urbaniste · Lille · depuis 2000</p>
+    <h1 class="hero-title">Jacques<br><em>Lenain</em></h1>
+    <p class="hero-subtitle">Architecture contemporaine · Rénovation · Conception sur-mesure</p>
+    <div class="hero-divider"></div>
+    <p class="hero-desc">Chaque projet est une conversation entre l'espace, la lumière et l'usage. Depuis plus de 25 ans, nous concevons des architectures qui durent.</p>
+    <a href="#contact" class="hero-cta">Discuter d'un projet</a>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Découvrir</span>
+  </div>
+</section>
+
+<!-- STATS -->
+
+<div class="stats-bar reveal">
+  <div class="stat">
+    <div class="stat-number">25+</div>
+    <div class="stat-label">Années d'expertise</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">200+</div>
+    <div class="stat-label">Projets réalisés</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">100%</div>
+    <div class="stat-label">Suivi personnalisé</div>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Maison Individuelle <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Rénovation <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Architecture Contemporaine <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Extension <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Logements Collectifs <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Commerce <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">BIM <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">RE2020 <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Maison Individuelle <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Rénovation <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Architecture Contemporaine <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Extension <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Logements Collectifs <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Commerce <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">BIM <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">RE2020 <span class="marquee-dot">·</span></span>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+
+<section class="section" id="projets">
+  <div class="section-header reveal">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Projets <em>récents</em></h2>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <img class="project-img" src="https://blogger.googleusercontent.com/img/a/AVvXsEjqoleJwXqgfIqdNefup2vFubFatyqT3FwUomUuSPhw9TR0w8yBVh3Fcfkli8PJuAG66wytJ5X6PThpkp_li2RcUOwDzrxE-Qb-5GSF9rv-2dLeVzqloevfEAS6mFVD5vsMjY2KtDUst8TaxTre3ed0yA1pkFsamwcnJy3fWzT6RoRzM8CodPN1wyHed0H2" alt="Villa Le Touquet" style="min-height:560px">
+      <div class="project-info">
+        <p class="project-type">Rénovation & Extension</p>
+        <h3 class="project-name">Villa contemporaine</h3>
+        <p class="project-loc">Le Touquet-Paris-Plage</p>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <img class="project-img" src="https://blogger.googleusercontent.com/img/a/AVvXsEjmwgwCKmZrq9tZxN5V91lNtMbpYmwDyPKuSHAibRQQWM_pDyco4Cr0uMtEj6k_6VYVRzaQFQJwH3CexXem43cqmfeBlU5A2-l03hneaOvLjsWrKwa05blCE3fAqflbeV3TSBSgDPPZgCItxrTBhdqeB00k3p7NY7Sjxp_RG85_HP1FE50JWBEvpfB15n2O" alt="Maison contemporaine" style="min-height:250px">
+      <div class="project-info">
+        <p class="project-type">Construction neuve</p>
+        <h3 class="project-name">Maison de plain-pied</h3>
+        <p class="project-loc">Attiches, Hauts-de-France</p>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <img class="project-img" src="https://blogger.googleusercontent.com/img/a/AVvXsEi9PBDZ79sXYZKE6SjaG6pAqDInyyzLX85oT248Dk03tVTRWM9OI0MyJeliq2SPwo992D3SsdGe8RP3_ak0Mjv54sKIYHQnOZhLHZyR90glc1cYa7aS3XLOVeZ4O28aOKo78eYD_0u9chASCY5xaf3NVHVKxgPHcFyGcxwLlcYZb5vWEtURm6iEfNw9D3Bu" alt="Loft Lille" style="min-height:250px">
+      <div class="project-info">
+        <p class="project-type">Réhabilitation</p>
+        <h3 class="project-name">Loft contemporain</h3>
+        <p class="project-loc">Lille Centre</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="agence">
+  <div class="about-visual reveal">
+    <div class="about-gold-line"></div>
+    <img class="about-img-main" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiQu9FlLNRUrupYnZr0aCYzoaBBC0Oeu79QyS3BgpDAXvmI8_P0d-7dq-5HwK1dH6Hv7xLBKosh1lW36Bubwd-DKlJ46tBFi1FMapFHUaAe5SE7rD5uKn4_CEA0EI61ok4Wud0aWkxDFjMzs2XsHGGwbRZe9ra43letGnuoo6HZK3bNMGO859EOmmVHwIVaF1b" alt="Architecture">
+    <img class="about-accent" src="https://blogger.googleusercontent.com/img/a/AVvXsEiwejtqqYoGxQz0qWWlpFa8GRGmIobeu4M-GhX7aHPW35bGGW1XlElOCz9-0XnH0lV_swBbA3s-FSlbdrhLhu1aQssD4tZuyhXUr9F_founCPHV2Q5JSJ8_BkCn3AYx4ndFnAzCZs48G07L0jTqEgc0_aXIa4XT0k7nAsmzJdnvejhyniwq45KBbXtAwwIu" alt="Détail">
+  </div>
+  <div class="about-text reveal">
+    <p class="about-eyebrow">L'Agence</p>
+    <h2 class="about-heading">Une architecture<br>au service de <em>votre</em> vie</h2>
+    <p class="about-body">Depuis 2000, l'agence Jacques Lenain accompagne particuliers, entreprises et collectivités dans la conception et la réalisation de leurs projets architecturaux. Chaque mission est abordée avec rigueur, créativité et une attention constante portée à l'usage, au confort et à la durabilité.</p>
+    <div class="about-details">
+      <div class="about-detail-item">
+        <span class="about-detail-label">Adresse</span>
+        <span>251, Bd Victor Hugo — 59000 Lille</span>
+      </div>
+      <div class="about-detail-item">
+        <span class="about-detail-label">Téléphone</span>
+        <span>06 10 84 89 29</span>
+      </div>
+      <div class="about-detail-item">
+        <span class="about-detail-label">Certifications</span>
+        <span>BIM · RE2020 · Vues 3D hyperréalistes</span>
+      </div>
+      <div class="about-detail-item">
+        <span class="about-detail-label">Membre</span>
+        <span>Ordre des Architectes</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+
+<section class="services" id="services">
+  <div class="section-header reveal">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Nos <em>missions</em></h2>
+  </div>
+  <div class="services-grid reveal">
+    <div class="service-item">
+      <div class="service-num">01</div>
+      <h3 class="service-name">Conception & Permis</h3>
+      <p class="service-desc">Définition du programme, conception architecturale, dépôt et suivi du permis de construire. Accompagnement complet de A à Z.</p>
+    </div>
+    <div class="service-item">
+      <div class="service-num">02</div>
+      <h3 class="service-name">Rénovation & Extension</h3>
+      <p class="service-desc">Réhabilitation de bâtiments existants, extensions contemporaines, mise aux normes énergétiques RE2020.</p>
+    </div>
+    <div class="service-item">
+      <div class="service-num">03</div>
+      <h3 class="service-name">Suivi de Chantier</h3>
+      <p class="service-desc">Coordination des entreprises, contrôle de la qualité d'exécution, réception des travaux et accompagnement à la livraison.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+  <div class="contact-left reveal">
+    <h2 class="contact-heading">Parlons de<br>votre <em>projet</em></h2>
+    <p class="contact-body">Chaque projet commence par une conversation. Décrivez-nous vos besoins et nous vous recontacterons sous 48h pour une première consultation.</p>
+    <div class="contact-info">
+      <div class="contact-row">
+        <div class="contact-icon">✉</div>
+        <span class="contact-val">lenainjacques@yahoo.fr</span>
+      </div>
+      <div class="contact-row">
+        <div class="contact-icon">☏</div>
+        <span class="contact-val">06 10 84 89 29</span>
+      </div>
+      <div class="contact-row">
+        <div class="contact-icon">◎</div>
+        <span class="contact-val">251, Bd Victor Hugo — Lille</span>
+      </div>
+    </div>
+  </div>
+  <div class="contact-right reveal">
+    <div class="form-group">
+      <label class="form-label">Nom complet</label>
+      <input class="form-input" type="text" placeholder="Jean Dupont">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Email</label>
+      <input class="form-input" type="email" placeholder="jean@dupont.fr">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Type de projet</label>
+      <input class="form-input" type="text" placeholder="Maison individuelle, rénovation...">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Message</label>
+      <textarea class="form-input" placeholder="Décrivez brièvement votre projet..."></textarea>
+    </div>
+    <button class="form-submit">Envoyer la demande</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  <span class="footer-logo">JACQUES LENAIN ARCHITECTE</span>
+  <span class="footer-copy">© 2026 — Tous droits réservés</span>
+  <span class="footer-order">Membre de l'Ordre des Architectes</span>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
